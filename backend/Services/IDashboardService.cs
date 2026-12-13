@@ -1,7 +1,9 @@
 using Backend.DTOs;
-namespace backend.Services;
+
+namespace Backend.Services;
+
 public interface IDashboardService
 {
-    Task<FarmerSummaryDTO> GetFarmerSummary(string userId);
-    Task<BuyerSummaryDTO> GetBuyerSummary(string userId);
+    Task<FarmerSummaryDto> GetFarmerSummaryAsync(string userId);
+    Task<BuyerSummaryDto> GetBuyerSummaryAsync(string userId);
 }
