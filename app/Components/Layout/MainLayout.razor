@@ -1,4 +1,9 @@
 ﻿@inherits LayoutComponentBase
+<<<<<<< HEAD
+@inject NavigationManager NavManager
+
+=======
+>>>>>>> fork/main
 
 <div class="page">
     <div class="sidebar">
@@ -7,7 +12,11 @@
 
     <main>
         <div class="top-row px-4">
+<<<<<<< HEAD
+            <span class="material-symbols-outlined">notifications</span>
+=======
             <a href="#" class="logout-link">Log out</a>
+>>>>>>> fork/main
         </div>
 
         <article class="content px-4">
@@ -21,3 +30,22 @@
     <a href="." class="reload">Reload</a>
     <span class="dismiss">🗙</span>
 </div>
+<<<<<<< HEAD
+@code{
+
+    public void Logout()
+    {
+        if (NavManager.BaseUri.Contains("localhost") || NavManager.BaseUri.Contains("127.0.0.1"))
+        {
+            // 1. We are testing locally. Use the absolute path with the restricted port.
+            NavManager.NavigateTo("http://127.0.0.1:8080/index.html", forceLoad: true);
+        }
+        else
+        {
+            // 2. We are on the real production server. Use the relative path.
+            NavManager.NavigateTo("../index.html", forceLoad: true);
+        }
+    }
+}
+=======
+>>>>>>> fork/main

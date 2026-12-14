@@ -1,4 +1,101 @@
 ﻿@page "/login"
+<<<<<<< HEAD
+@layout EmptyLayout
+@attribute [StreamRendering]
+@using System.ComponentModel.DataAnnotations
+@using app.Services
+
+@inject AuthService AuthService
+
+<PageTitle>Govimithuru | Log in</PageTitle>
+
+    <!--Login Container--> 
+    <div class="container"> 
+ 
+        <div class="login-box"> 
+ 
+            <!--LOGO--> 
+ 
+            <img src="" alt=""> 
+ 
+            <h1>Govi Mithuru</h1> 
+ 
+            <p class="tagline">අස්වැන්නෙන් සිනහවක්</p> 
+ 
+            <div class="line"> 
+                <hr> 
+                <i class="fa-solid fa-leaf"></i> 
+                <hr> 
+            </div> 
+ 
+            <h2>Login to Your Account</h2> 
+ 
+            <!--Login Form--> 
+            <EditForm id="loginForm" Model="loginModel" OnValidSubmit="HandleLogin"> 
+
+                <!--NIC--> 
+                <label for="nic">NIC Number/Username/Email</label> 
+
+                <div class="input-box"> 
+                    <i class="fa-regular fa-id-card"></i>
+                    <input type="text" name="nic" placeholder="Enter NIC (e.g. 200112345678)" @bind="loginModel.Identifier" required> 
+                </div> 
+
+                <!--Password--> 
+                <label for="password">Password</label> 
+
+                <div class="input-box"> 
+                    <i class="fa-regular fa-user"></i> 
+                    <input type="password" name="password" placeholder="Enter your password(e.g. mypassword123)" @bind="loginModel.Password" required> 
+                </div> 
+
+                <!--Message--> 
+                @if (!string.IsNullOrWhiteSpace(errorMessage))
+                {
+                    <p id="message" class="alert alert-danger" role="alert">@errorMessage</p>
+                }
+
+                <!--Button--> 
+                <button type="submit" > 
+                    <i class="fa-solid fa-lock"></i>  
+                    Login 
+                </button> 
+            </EditForm>
+ 
+            <p class="register"> 
+                Don't have an account? 
+ 
+                <a href="#">register here</a> 
+            </P>
+         
+        </div> 
+    </div> 
+
+
+@code {
+    private LoginRequest loginModel = new();
+    private string? errorMessage;
+private async Task HandleLogin()
+    {
+        errorMessage = null;
+        var success = await AuthService.LoginAsync(loginModel);
+        
+        if (!success)
+        {
+            errorMessage = "Invalid login attempt";
+        }
+    }
+    //Model for login request
+    public class LoginRequest
+    {
+        //Backend authentication logic is ready to handle either NIC/Email/Username for this input field
+        [Required(ErrorMessage="This field is required.")]
+        public string Identifier { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Password is required.")]
+        public string Password { get; set; } = string.Empty;
+    }
+=======
 @attribute [StreamRendering]
 
 <PageTitle>Govimithuru | Log in</PageTitle>
@@ -7,4 +104,5 @@
 
 @code {
 
+>>>>>>> fork/main
 }

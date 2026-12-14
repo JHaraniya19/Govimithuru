@@ -2,17 +2,35 @@
     margin: 0;
     padding: 0;
 }
+<<<<<<< HEAD
+    #welcome-section h1 {
+        color: #40916C;
+    }
+#welcome-section h2{
+    color:lightslategray;
+}
+.dashboard-card-section {
+    display: grid;
+    margin: 20px auto 20px auto;
+=======
 h1, h2{
     color:darkgreen;
 }
 .dashboard-card-section {
     display: grid;
     margin: 0;
+>>>>>>> fork/main
     padding: 0;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 10px;
     justify-content: space-around;
 }
+<<<<<<< HEAD
+
+#title-head {
+    color:#40916C;
+    font-size:xx-large;
+=======
 .dashboard-card {
     background-color: rgb(255, 255, 255);
     border-color: darkgreen;
@@ -27,4 +45,5 @@ h1, h2{
 .dashboard-card:hover {
     background-color: #F57C00;
     box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+>>>>>>> fork/main
 }

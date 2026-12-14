@@ -1,11 +1,45 @@
+<<<<<<< HEAD
+@page "/"
+@inject NavigationManager NavigationManager
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize]
+=======
 ﻿@page "/"
 @rendermode InteractiveServer
 @inject NavigationManager NavigationManager
+>>>>>>> fork/main
 
 
 <PageTitle>Govimithuru | Dashboard</PageTitle>
 
 <section id= "welcome-section">
+<<<<<<< HEAD
+
+<AuthorizeView>
+	<Authorized>
+		<h1>Welcome back, <span id="user-name">@context.User.Identity.Name</span> </h1>
+	</Authorized>
+</AuthorizeView>
+
+
+<h2>Your Agricultural Trading Hub</h2>
+</section>
+<hr>
+<AuthorizeView Roles = "Buyer">
+	<Authorized>
+		<BuyerDashboard />
+	</Authorized>
+</AuthorizeView>
+
+<AuthorizeView Roles = "Farmer">
+	<Authorized>
+		<FarmerDashboard />
+	</Authorized>
+</AuthorizeView>
+@code {
+
+}
+=======
 <h2>Hi @name 👋🏽</h2>
 <h1>Welcome to the vegitable trading portal</h1>
 </section>
@@ -34,3 +68,4 @@
 		new DashBoardMenuCard("Messages and Alerts", "All", "#")
 	};
 }
+>>>>>>> fork/main

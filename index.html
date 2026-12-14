@@ -5,60 +5,265 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Govimithuru | Home</title>
     <link rel="stylesheet" href="css/main.css">
+    <script src="script.js"></script>
+    <script src="js/script.js"></script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
 </head>
 <body>
-    <!-- TODO: @Lochana aiya - Create header and navigation bar-->
-    <header> <img src="images/logo.png" alt="logo" class="logo">
-        <nav>
+
+    <header> 
+        <div style="display: flex; align-items: center;">
+        <img src="images/logo.png" alt="logo" class="logo">
+        <div>
+            <h1>Govimithuru</h1>
+            <h3>අස්වැන්නෙන් සිනහවක්...</h3>
+        </div>
+        </div>
+        <button class="menu-btn" onclick="toggleMenu()">
+            ☰
+        </button>
+        <nav id="Menu" class="menu">
             <a href="#">Home</a>
-            <a href="#">Crops</a>
+            <a href="#">About</a>
             <a href="#">Weather</a>
             <a href="#">Market Prices</a>
-            <a href="#">Crops</a>
-            <a href="#">Farming Guide</a>
-            <a href="#">Pest & Disease</a>
             <a href="#">News</a>
+            <a href="#">User Guide</a>
             <a href="#">Contact</a>
+            <a href="http://127.0.0.1:5208">Login</a>
         </nav>
     </header>
 
     <main>
-        <!-- TODO: " Nuwan aiya - Create slideshow section"-->
         <section id="slideshow">
+            <div class="slideshow-container">
+                <!-- Banner Slides -->
+                 <div class="slide fade">
+                 <img src="images/farmers.jpg" alt="Banner 1">
+                 </div>
+                 <div class="slide fade">
+                 <img src="images/fruits.jpg" alt="Banner 2">
+                 </div>
+                 <div class="slide fade">
+                 <img src="images/paddy.jpg" alt="Banner 3">
+                 </div>
+                 <div class="slide fade">
+                 <img src="images/paddy.jpg" alt="Banner 4">
+                 </div>
 
+                 <!-- Indicator Dots -->
+                  <div class="dots-container">
+                    <span class="dot" onclick="setSlide(0)"></span>
+                    <span class="dot" onclick="setSlide(1)"></span>
+                    <span class="dot" onclick="setSlide(2)"></span>
+                    <span class="dot" onclick="setSlide(3)"></span>
+                  </div>
+            </div>
         </section>
         <section id="about-section">
-            <!-- TODO: @Harinya akka - Create about card -->
-            <div id="about">
+                 <!-- About Card -->
+                <div class="card-container">
+                    <!-- About Card -->
+                  <div class="card" id="about">
+                   <div class="icon-badge">🌾</div>
+                    <h3 class="haraniya">About Us</h3>
+                      <p>Govimithuru is dedicated to empowering farmers with digital tools, real-time insights, and modern agricultural knowledge to improve yield and sustainability.</p>
+                   </div>
 
-            </div>
+                  <!-- Vision Card -->
+                <div class="card" id="vision">
+                   <div class="icon-badge">🌱</div>
+                      <h3 class="haraniya">Our Vision</h3>
+                      <p>To lead the digital transformation of agriculture by building a connected, modern, and efficient farming ecosystem.</p>
+                 </div>
 
-            <!-- TODO: @Harinya akka - Create vision card -->
-            <div id="vision">
+                  <!-- Mission Card -->
+                  <div class="card" id="mission">
+                   <div class="icon-badge">🚀</div>
+                     <h3 class="haraniya">Our Mission</h3>
+                        <p>To provide accessible technology, actionable market data, and expert support to help every farmer succeed.</p>
+                    </div>
+                    </div>
+                </section>
 
-            </div>
+        <section id="news-section" class="section-padding">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Fresh From the Field</span>
+      <h2>Latest Farm News & Updates</h2>
+      <p>Stay informed about seasonal harvests, local market events, and stories from our community of farmers.</p>
+    </div>
 
-            <!-- TODO: @Harinya akka - Create mission card -->
-            <div id="mission">
+    <!-- Interactive News Category Filters -->
+    <div class="news-filters">
+      <button class="filter-btn active" data-filter="all">All News</button>
+      <button class="filter-btn" data-filter="harvest">🌱 Harvest Updates</button>
+      <button class="filter-btn" data-filter="event">📅 Market Events</button>
+      <button class="filter-btn" data-filter="story">👨‍🌾 Farmer Stories</button>
+    </div>
 
-            </div>
-        </section>
+    <!-- News Cards Grid (by JS) -->
+    <div class="news-grid" id="news-grid-container">
+      <!-- JavaScript will dynamically insert news cards here -->
+    </div>
+  </div>
+</section>
 
-        <!-- TODO: @Nuwan aiya - Create news section -->
-        <section id="news-section">
+        <section id="contact-form" class="section-padding contact-section">
+  <div class="container">
+    <div class="contact-wrapper">
+      <!-- Left Side: Friendly Context -->
+      <div class="contact-intro">
+        <span class="badge">Get In Touch</span>
+        <h2>Have a Question for Our Co-op?</h2>
+        <p>Whether you are a customer looking for fresh seasonal deliveries, a restaurant seeking wholesale prices, or a local farmer wanting to sell your goods with us—we want to hear from you!</p>
+        
+        <div class="quick-contact-info">
+          <div class="info-item">
+            <strong>📍 Market Hub:</strong> 123 Agriculture Way, Green Valley
+          </div>
+          <div class="info-item">
+            <strong>⏰ Support Hours:</strong> Mon - Sat, 6:00 AM - 5:00 PM
+          </div>
+          <div class="info-item">
+            <strong>📧 Email:</strong> support@localfarmerscoop.com
+          </div>
+        </div>
+      </div>
 
-        </section>
+      <!-- Right Side: The Form -->
+      <div class="form-container">
+        <form id="farmer-contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Your Full Name *</label>
+            <input type="text" id="name" name="name" placeholder="e.g., Nuwan Perera" required>
+          </div>
 
-        <!-- TODO: @Nuwan aiya - Create contact form-->
-        <section id="contact-form">
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="nuwan@example.com" required>
+          </div>
 
-        </section>
+          <div class="form-group">
+            <label for="role">I am a... *</label>
+            <select id="role" name="role" required>
+              <option value="">Select your role...</option>
+              <option value="customer">Regular Buyer / Customer</option>
+              <option value="farmer">Farmer looking to sell goods</option>
+              <option value="wholesale">Wholesale / Restaurant Buyer</option>
+              <option value="other">General Visitor</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message *</label>
+            <textarea id="message" name="message" rows="4" placeholder="How can we help you today?" required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Send Message to Farmers</button>
+          
+          <!-- Feedback message box -->
+          <div id="form-status" class="status-msg hidden"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
         
     </main>
 
-    <!-- TODO: @Dahami akka - Create footer -->
     <footer>
+            <div class="footer-container">
 
+            <!-- Left Section -->
+            <div class="footer-about">
+                <h2>🌿 GOVIMITHURU</h2>
+
+                <h4>From Our Fields, To Your Home.</h4>
+
+                <p>
+                    Empowering Sri Lankan farmers by connecting them directly
+                    with customers for fresh, affordable, and trusted produce.
+                </p>
+
+                <div class="social-links">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                </div>
+
+            </div>
+
+            <!-- Quick Links -->
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <ul>
+
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">For Farmers</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Explore -->
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <ul>
+
+                    <li><a href="#">Vegetables</a></li>
+                    <li><a href="#">Fruits</a></li>
+                    <li><a href="#">Organic Products</a></li>
+                    <li><a href="#">Seasonal Products</a></li>
+                    <li><a href="#">Farmer Stories</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Contact -->
+
+            <div class="footer-contact">
+
+                <h3>Contact</h3>
+
+                <p>📍 Sri Lanka</p>
+
+                <p>📧 hello@govimithuru.lk</p>
+
+                <p>📞 +94 XX XXX XXXX</p>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 Govimithuru. All Rights Reserved.</p>
+
+            <div class="bottom-links">
+
+                <a href="#">Privacy Policy</a>
+
+                <span>|</span>
+
+                <a href="#">Terms & Conditions</a>
+
+            </div>
+
+        </div>
     </footer>
     
 </body>

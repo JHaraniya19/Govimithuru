@@ -3,6 +3,21 @@
     display: flex;
     flex-direction: column;
 }
+<<<<<<< HEAD
+main {
+    flex: 1;
+    background-color: #F8F9FA;
+}
+
+.sidebar {
+    background: #F8F9FA;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-row {
+    background: #F8F9FA;
+=======
 
 main {
     flex: 1;
@@ -15,6 +30,7 @@ main {
 
 .top-row {
     background: linear-gradient(30deg, rgba(0,50,0,0.9) 15%, rgba(0,100,0,0.9) 85%);
+>>>>>>> fork/main
     border-bottom: 1px solid #d6d5d5;
     justify-content: flex-end;
     height: 3.5rem;
@@ -22,6 +38,12 @@ main {
     align-items: center;
 }
 
+<<<<<<< HEAD
+.top-row ::deep a:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+=======
     .top-row ::deep a, .top-row ::deep .btn-link {
         white-space: nowrap;
         margin-left: 1.5rem;
@@ -42,6 +64,7 @@ main {
         overflow: hidden;
         text-overflow: ellipsis;
     }
+>>>>>>> fork/main
 
 @media (max-width: 640.98px) {
     .top-row {
